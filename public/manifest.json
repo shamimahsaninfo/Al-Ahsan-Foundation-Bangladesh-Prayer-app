@@ -1,0 +1,21 @@
+{
+  "name": "Al-Ahsan Foundation Bangladesh - Smart Salah Reminder",
+  "short_name": "Al-Ahsan Prayer",
+  "description": "Smart Salah Reminder with 1-hour advance notice and Bangladesh 64 districts prayer times",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#064e3b",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
