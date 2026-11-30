@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { MapPin, Globe, Bell, User, Volume2, VolumeX, ShieldCheck, Moon, Sun } from "lucide-react";
+import { MapPin, Globe, Bell, User, Volume2, VolumeX, ShieldCheck, Moon, Sun, Sparkles } from "lucide-react";
 import { District } from "../data/bangladeshDistricts";
 import { UserProfile } from "../lib/types";
 import { playIslamicChime } from "../lib/audioNotification";
@@ -34,78 +34,97 @@ export const Navbar: React.FC<NavbarProps> = ({
   setActiveTab
 }) => {
   return (
-    <header className="sticky top-0 z-40 bg-emerald-900/95 backdrop-blur-md text-white border-b border-emerald-700/50 shadow-md">
+    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md text-slate-800 border-b border-sky-100 shadow-sm transition-all animate-drop-down">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo & Brand */}
-          <div className="flex items-center space-x-3 cursor-pointer" onClick={() => setActiveTab("home")}>
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-400 to-amber-200 flex items-center justify-center text-emerald-950 font-bold shadow-inner">
+          <div 
+            className="flex items-center space-x-3 cursor-pointer group" 
+            onClick={() => setActiveTab("home")}
+          >
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 to-cyan-400 flex items-center justify-center text-white font-bold shadow-md shadow-sky-200 transition-transform group-hover:scale-105">
               <span className="text-xl">🕌</span>
             </div>
             <div>
-              <h1 className="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">
-                {lang === "bn" ? "আল-আহসান ফাউন্ডেশন" : "Al-Ahsan Foundation"}
-              </h1>
-              <p className="text-xs text-emerald-300 font-medium">
+              <div className="flex items-center space-x-1.5">
+                <h1 className="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">
+                  {lang === "bn" ? "আল-আহসান ফাউন্ডেশন" : "Al-Ahsan Foundation"}
+                </h1>
+                <Sparkles className="w-4 h-4 text-sky-500 animate-celestial" />
+              </div>
+              <p className="text-xs text-sky-600 font-medium">
                 {lang === "bn" ? "স্মার্ট সালাহ রিমাইন্ডার" : "Smart Salah Reminder"}
               </p>
             </div>
           </div>
 
-          {/* Nav Tabs (Desktop) */}
+          {/* Navigation Links (Desktop) */}
           <nav className="hidden md:flex items-center space-x-1 text-sm font-medium">
             <button
               onClick={() => setActiveTab("home")}
-              className={`px-3 py-2 rounded-lg transition-colors ${
-                activeTab === "home" ? "bg-emerald-800 text-amber-300" : "text-emerald-100 hover:bg-emerald-800/60"
+              className={`px-3 py-2 rounded-xl transition-all ${
+                activeTab === "home"
+                  ? "bg-sky-50 text-sky-700 font-bold border border-sky-200 shadow-sm"
+                  : "text-slate-600 hover:text-sky-600 hover:bg-slate-50"
               }`}
             >
-              {lang === "bn" ? "আজকের নামাজ" : "Today's Prayer"}
+              {lang === "bn" ? "আজকের নামাজ" : "Today's Prayers"}
             </button>
             <button
               onClick={() => setActiveTab("calendar")}
-              className={`px-3 py-2 rounded-lg transition-colors ${
-                activeTab === "calendar" ? "bg-emerald-800 text-amber-300" : "text-emerald-100 hover:bg-emerald-800/60"
+              className={`px-3 py-2 rounded-xl transition-all ${
+                activeTab === "calendar"
+                  ? "bg-sky-50 text-sky-700 font-bold border border-sky-200 shadow-sm"
+                  : "text-slate-600 hover:text-sky-600 hover:bg-slate-50"
               }`}
             >
-              {lang === "bn" ? "মাসিক ক্যালেন্ডার" : "Monthly Timetable"}
+              {lang === "bn" ? "মাসিক ক্যালেন্ডার" : "Calendar"}
             </button>
             <button
-              onClick={() => setActiveTab("reminders")}
-              className={`px-3 py-2 rounded-lg transition-colors ${
-                activeTab === "reminders" ? "bg-emerald-800 text-amber-300" : "text-emerald-100 hover:bg-emerald-800/60"
+              onClick={() => setActiveTab("alert")}
+              className={`px-3 py-2 rounded-xl transition-all ${
+                activeTab === "alert"
+                  ? "bg-sky-50 text-sky-700 font-bold border border-sky-200 shadow-sm"
+                  : "text-slate-600 hover:text-sky-600 hover:bg-slate-50"
               }`}
             >
-              {lang === "bn" ? "১ ঘণ্টা সতর্কতা" : "1h Reminder"}
+              <span className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
+                {lang === "bn" ? "৩০ মিনিট অ্যালার্ম" : "30-min Alarm"}
+              </span>
             </button>
             <button
               onClick={() => setActiveTab("tasbeeh")}
-              className={`px-3 py-2 rounded-lg transition-colors ${
-                activeTab === "tasbeeh" ? "bg-emerald-800 text-amber-300" : "text-emerald-100 hover:bg-emerald-800/60"
+              className={`px-3 py-2 rounded-xl transition-all ${
+                activeTab === "tasbeeh"
+                  ? "bg-sky-50 text-sky-700 font-bold border border-sky-200 shadow-sm"
+                  : "text-slate-600 hover:text-sky-600 hover:bg-slate-50"
               }`}
             >
               {lang === "bn" ? "তাসবীহ ও কিবলা" : "Tasbeeh & Qibla"}
             </button>
             <button
               onClick={() => setActiveTab("duas")}
-              className={`px-3 py-2 rounded-lg transition-colors ${
-                activeTab === "duas" ? "bg-emerald-800 text-amber-300" : "text-emerald-100 hover:bg-emerald-800/60"
+              className={`px-3 py-2 rounded-xl transition-all ${
+                activeTab === "duas"
+                  ? "bg-sky-50 text-sky-700 font-bold border border-sky-200 shadow-sm"
+                  : "text-slate-600 hover:text-sky-600 hover:bg-slate-50"
               }`}
             >
-              {lang === "bn" ? "দোয়া ও জিকির" : "Duas"}
+              {lang === "bn" ? "দোয়া ও জিকির" : "Duas & Azkar"}
             </button>
           </nav>
 
-          {/* Quick Actions */}
+          {/* Action Tools */}
           <div className="flex items-center space-x-2 sm:space-x-3">
-            {/* Location Selector */}
+            {/* District Selector Pill */}
             <button
               onClick={onOpenDistrictModal}
-              className="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-full bg-emerald-800/80 hover:bg-emerald-800 border border-emerald-600/50 text-xs sm:text-sm text-emerald-100 transition-all shadow-sm"
-              title="লোকেশন পরিবর্তন করুন"
+              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-sky-50 border border-sky-200 text-xs sm:text-sm text-sky-800 transition-all shadow-sm hover:border-sky-300"
+              title={lang === "bn" ? "জেলা পরিবর্তন করুন" : "Change District"}
             >
-              <MapPin className="w-3.5 h-3.5 text-amber-400" />
-              <span className="max-w-[90px] sm:max-w-none truncate font-medium">
+              <MapPin className="w-3.5 h-3.5 text-sky-500" />
+              <span className="max-w-[95px] sm:max-w-none truncate font-semibold">
                 {lang === "bn" ? currentDistrict.nameBn : currentDistrict.nameEn}
               </span>
             </button>
@@ -113,79 +132,90 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* Sound Toggle */}
             <button
               onClick={() => {
-                const next = !soundEnabled;
-                setSoundEnabled(next);
-                if (next) playIslamicChime();
+                const nextVal = !soundEnabled;
+                setSoundEnabled(nextVal);
+                if (nextVal) playIslamicChime();
               }}
-              className="p-2 rounded-full hover:bg-emerald-800/80 text-emerald-200 transition-colors"
-              title={soundEnabled ? "সাউন্ড বন্ধ করুন" : "সাউন্ড চালু করুন"}
+              className="p-2 rounded-full hover:bg-sky-50 text-slate-500 hover:text-sky-600 border border-transparent hover:border-sky-100 transition-colors"
+              title={soundEnabled ? "শব্দ বন্ধ করুন" : "শব্দ চালু করুন"}
             >
-              {soundEnabled ? <Volume2 className="w-4 h-4 text-amber-300" /> : <VolumeX className="w-4 h-4 text-emerald-400" />}
+              {soundEnabled ? (
+                <Volume2 className="w-4 h-4 text-sky-600" />
+              ) : (
+                <VolumeX className="w-4 h-4 text-slate-400" />
+              )}
             </button>
 
-            {/* Language Switch */}
+            {/* Language Toggle */}
             <button
               onClick={() => setLang(lang === "bn" ? "en" : "bn")}
-              className="px-2 py-1 rounded text-xs font-semibold bg-emerald-950/60 hover:bg-emerald-950 border border-emerald-700 text-amber-300 transition-colors"
-              title="ভাষা পরিবর্তন"
+              className="px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 transition-colors"
+              title="Change Language"
             >
               {lang === "bn" ? "EN" : "বাং"}
             </button>
 
-            {/* Admin Dashboard shortcut */}
-            <button
-              onClick={onOpenAdminModal}
-              className="hidden lg:flex items-center space-x-1 px-2.5 py-1.5 rounded-lg bg-emerald-950/80 hover:bg-emerald-950 text-xs font-medium text-emerald-300 border border-emerald-700/80 transition-all"
-              title="অ্যাডমিন ড্যাশবোর্ড"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>{lang === "bn" ? "অ্যাডমিন" : "Admin"}</span>
-            </button>
-
-            {/* Google User Avatar / Login */}
+            {/* Google / Account Button */}
             <button
               onClick={onOpenAuthModal}
-              className="flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-400 text-emerald-950 hover:from-amber-400 hover:to-amber-300 text-xs sm:text-sm font-semibold transition-all shadow-sm"
+              className="flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-sky-500 to-cyan-500 text-white hover:from-sky-600 hover:to-cyan-600 text-xs sm:text-sm font-semibold transition-all shadow-md shadow-sky-200 active:scale-95"
             >
-              <User className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">
-                {userProfile.isLoggedIn
-                  ? (lang === "bn" ? userProfile.name.split(" ")[0] : userProfile.name.split(" ")[0])
-                  : (lang === "bn" ? "লগইন" : "Sign In")}
-              </span>
+              {userProfile.isLoggedIn ? (
+                <>
+                  <span className="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                  <span className="max-w-[85px] sm:max-w-[120px] truncate">{userProfile.name}</span>
+                </>
+              ) : (
+                <>
+                  <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                    <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" />
+                  </svg>
+                  <span>{lang === "bn" ? "Google লগইন" : "Sign In"}</span>
+                </>
+              )}
             </button>
           </div>
         </div>
 
-        {/* Mobile Navigation Bar */}
-        <div className="flex md:hidden items-center justify-around py-2 border-t border-emerald-800/80 text-xs font-medium">
+        {/* Mobile Navigation Tabs */}
+        <div className="flex md:hidden items-center justify-around py-2 border-t border-sky-100 text-xs font-semibold">
           <button
             onClick={() => setActiveTab("home")}
-            className={`py-1 px-2 rounded ${activeTab === "home" ? "text-amber-300 font-bold" : "text-emerald-200"}`}
+            className={`py-1.5 px-2.5 rounded-lg transition-colors ${
+              activeTab === "home" ? "bg-sky-50 text-sky-600 font-bold" : "text-slate-600"
+            }`}
           >
-            {lang === "bn" ? "নামাজ" : "Salah"}
+            {lang === "bn" ? "নামাজ" : "Prayer"}
           </button>
           <button
-            onClick={() => setActiveTab("reminders")}
-            className={`py-1 px-2 rounded ${activeTab === "reminders" ? "text-amber-300 font-bold" : "text-emerald-200"}`}
+            onClick={() => setActiveTab("alert")}
+            className={`py-1.5 px-2.5 rounded-lg transition-colors ${
+              activeTab === "alert" ? "bg-sky-50 text-sky-600 font-bold" : "text-slate-600"
+            }`}
           >
-            {lang === "bn" ? "সতর্কতা" : "Alerts"}
+            {lang === "bn" ? "৩০ মি. অ্যালার্ম" : "Alarm"}
           </button>
           <button
             onClick={() => setActiveTab("calendar")}
-            className={`py-1 px-2 rounded ${activeTab === "calendar" ? "text-amber-300 font-bold" : "text-emerald-200"}`}
+            className={`py-1.5 px-2.5 rounded-lg transition-colors ${
+              activeTab === "calendar" ? "bg-sky-50 text-sky-600 font-bold" : "text-slate-600"
+            }`}
           >
             {lang === "bn" ? "ক্যালেন্ডার" : "Calendar"}
           </button>
           <button
             onClick={() => setActiveTab("tasbeeh")}
-            className={`py-1 px-2 rounded ${activeTab === "tasbeeh" ? "text-amber-300 font-bold" : "text-emerald-200"}`}
+            className={`py-1.5 px-2.5 rounded-lg transition-colors ${
+              activeTab === "tasbeeh" ? "bg-sky-50 text-sky-600 font-bold" : "text-slate-600"
+            }`}
           >
-            {lang === "bn" ? "তাসবীহ" : "Tasbeeh"}
+            {lang === "bn" ? "কিবলা" : "Qibla"}
           </button>
           <button
             onClick={() => setActiveTab("duas")}
-            className={`py-1 px-2 rounded ${activeTab === "duas" ? "text-amber-300 font-bold" : "text-emerald-200"}`}
+            className={`py-1.5 px-2.5 rounded-lg transition-colors ${
+              activeTab === "duas" ? "bg-sky-50 text-sky-600 font-bold" : "text-slate-600"
+            }`}
           >
             {lang === "bn" ? "দোয়া" : "Duas"}
           </button>

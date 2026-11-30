@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Heart, MapPin, Mail, Globe, ExternalLink } from "lucide-react";
+import { Heart, Mail, Phone, Globe, Shield, Sparkles } from "lucide-react";
 
 interface FooterProps {
   lang: "bn" | "en";
@@ -9,82 +9,68 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ lang }) => {
   return (
-    <footer className="bg-emerald-950 text-emerald-200 border-t border-emerald-800/60 pt-12 pb-8 mt-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-emerald-900">
-          {/* Col 1: About */}
-          <div>
-            <div className="flex items-center space-x-2 mb-3">
-              <span className="text-2xl">🕌</span>
-              <h3 className="text-lg font-bold text-white">
-                {lang === "bn" ? "আল-আহসান ফাউন্ডেশন বাংলাদেশ" : "Al-Ahsan Foundation Bangladesh"}
-              </h3>
-            </div>
-            <p className="text-xs text-emerald-300 leading-relaxed mb-4">
-              {lang === "bn"
-                ? "দ্বীনি খেদমত ও আধুনিক প্রযুক্তির সমন্বয়ে মানুষের দৈনন্দিন ইবাদতকে সহজতর করার প্রত্যয়ে নিবেদিত একটি অরাজনৈতিক ইসলামিক প্ল্যাটফর্ম।"
-                : "Dedicated to facilitating daily worship through the harmonious blend of Islamic values and modern technology."}
-            </p>
-            <div className="inline-flex items-center space-x-2 text-xs text-amber-300 font-mono bg-emerald-900/60 px-3 py-1.5 rounded-lg border border-emerald-800">
-              <span>Vercel Hosted:</span>
-              <a
-                href="https://alahsanfoundationbangladeshprayeraa.vercel.app/"
-                target="_blank"
-                rel="noreferrer"
-                className="underline hover:text-white inline-flex items-center gap-1"
-              >
-                <span>alahsanfoundation...vercel.app</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-          </div>
-
-          {/* Col 2: Features */}
-          <div className="space-y-2 text-xs">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-2">
-              {lang === "bn" ? "প্রধান বৈশিষ্ট্যসমূহ" : "Core Features"}
-            </h4>
-            <p>✓ {lang === "bn" ? "নামাজের ১ ঘণ্টা পূর্বে প্রস্তুতিমূলক সতর্কবার্তা" : "1-Hour advance salah preparation alerts"}</p>
-            <p>✓ {lang === "bn" ? "বাংলাদেশের ৬৪ জেলার নির্ভুল ইসলামিক ফাউন্ডেশন সময়সূচি" : "Precise times for 64 Bangladesh districts"}</p>
-            <p>✓ {lang === "bn" ? "জিমেইল ইমেইল ও মোবাইল পুশ নোটিফিকেশন" : "Gmail and mobile push notifications"}</p>
-            <p>✓ {lang === "bn" ? "অফলাইন ডিজিটাল তাসবীহ ও কিবলা কম্পাস" : "Digital Tasbeeh and accurate Qibla compass"}</p>
-            <p>✓ {lang === "bn" ? "স্থায়ী বার্ষিক ও মাসিক সময়সূচি ক্যালেন্ডার" : "Permanent annual & monthly calendar"}</p>
-          </div>
-
-          {/* Col 3: Contact */}
-          <div className="space-y-2 text-xs">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider mb-2">
-              {lang === "bn" ? "যোগাযোগ ও ঠিকানা" : "Contact & Location"}
-            </h4>
-            <p className="flex items-start space-x-2">
-              <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-              <span>
-                {lang === "bn"
-                  ? "দেওয়ানগঞ্জ, জামালপুর, ময়মনসিংহ বিভাগ, বাংলাদেশ"
-                  : "Dewanganj, Jamalpur, Mymensingh, Bangladesh"}
+    <footer className="bg-white border-t border-sky-100 text-slate-600 mt-16 py-12 relative overflow-hidden">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-sky-50">
+          {/* Brand */}
+          <div className="space-y-3">
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-sky-500 to-cyan-400 flex items-center justify-center text-white font-bold text-sm shadow-md shadow-sky-200">
+                আ
+              </div>
+              <span className="font-extrabold text-slate-900 text-base">
+                আল-আহসান ফাউন্ডেশন বাংলাদেশ
               </span>
+            </div>
+            <p className="text-xs text-slate-500 leading-relaxed">
+              {lang === "bn"
+                ? "বাংলাদেশের ধর্মপ্রাণ মুসলিমদের জন্য ইসলামিক ফাউন্ডেশনের সময় ও সর্বাধুনিক জ্যোতির্বিজ্ঞান ফর্মুলার সমন্বয়ে নির্ভরযোগ্য স্মার্ট সালাহ ও আজান অ্যালার্ম অ্যাপ্লিকেশন।"
+                : "A modern, reliable prayer times and advance salah reminder application for Bangladesh."}
             </p>
-            <p className="flex items-center space-x-2">
-              <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-              <a href="mailto:supportalahsanai@gmail.com" className="hover:text-amber-300 underline font-mono">
-                supportalahsanai@gmail.com
-              </a>
-            </p>
-            <p className="flex items-center space-x-2">
-              <Globe className="w-4 h-4 text-amber-400 shrink-0" />
-              <a href="https://github.com/shamimahsaninfo/Al-Ahsan-Foundation-Bangladesh-Prayer-app" target="_blank" rel="noreferrer" className="hover:text-amber-300 underline">
-                GitHub Repository
-              </a>
-            </p>
+          </div>
+
+          {/* Quick links */}
+          <div className="space-y-2">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">
+              {lang === "bn" ? "প্রয়োজনীয় সেবা" : "Features"}
+            </h4>
+            <ul className="text-xs space-y-2 text-slate-600">
+              <li>• ৬৪ জেলার সঠিক ওয়াক্ত</li>
+              <li>• নামাজের ৩০ মিনিট পূর্বে স্বয়ংক্রিয় অ্যালার্ম</li>
+              <li>• কিবলা কম্পাস ও ডিজিটাল তাসবীহ</li>
+              <li>• প্রয়োজনীয় দৈনন্দিন দোয়া ও জিকির</li>
+              <li>• সুপাবেজ (Supabase) ক্লাউড সিঙ্ক</li>
+            </ul>
+          </div>
+
+          {/* Contacts */}
+          <div className="space-y-2">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-sky-900">
+              {lang === "bn" ? "যোগাযোগ ও সহায়তা" : "Contact & Support"}
+            </h4>
+            <div className="text-xs space-y-2 text-slate-600">
+              <p className="flex items-center space-x-2">
+                <Mail className="w-3.5 h-3.5 text-sky-500" />
+                <span>supportalahsanai@gmail.com</span>
+              </p>
+              <p className="flex items-center space-x-2">
+                <Globe className="w-3.5 h-3.5 text-sky-500" />
+                <span>alahsanfoundationbangladeshprayeraa.vercel.app</span>
+              </p>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 text-sky-800 text-[11px] font-semibold border border-sky-200 mt-2">
+                <Shield className="w-3 h-3 text-sky-600" />
+                <span>১০০% ইসলামিক ফাউন্ডেশন বাংলাদেশ নির্ভুল হিসাব</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-emerald-400 gap-2">
-          <p>© {new Date().getFullYear()} Al-Ahsan Foundation Bangladesh. All rights reserved.</p>
-          <p className="flex items-center space-x-1">
-            <span>Made with</span>
-            <Heart className="w-3.5 h-3.5 text-amber-400 fill-amber-400 inline" />
-            <span>for the Muslim Ummah</span>
+        {/* Copyright */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+          <p>© {new Date().getFullYear()} Al-Ahsan Foundation Bangladesh. সর্বস্বত্ব সংরক্ষিত।</p>
+          <p className="flex items-center space-x-1 text-slate-500">
+            <span>নির্মিত হয়েছে মুসলিম উম্মাহর খেদমতে</span>
+            <Heart className="w-3.5 h-3.5 text-red-500 fill-red-500 inline" />
           </p>
         </div>
       </div>

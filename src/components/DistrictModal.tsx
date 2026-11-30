@@ -1,177 +1,145 @@
 "use client";
 
-import React, { useState } from "react";
-import { X, Search, MapPin, Navigation, Check } from "lucide-react";
+import React, { useState, useMemo } from "react";
+import { X, Search, MapPin, Check, Compass } from "lucide-react";
 import { BANGLADESH_DISTRICTS, District } from "../data/bangladeshDistricts";
 
 interface DistrictModalProps {
   isOpen: boolean;
   onClose: () => void;
-  selectedDistrictId: string;
-  onSelectDistrict: (districtId: string) => void;
-  onUseGps: (lat: number, lng: number) => void;
+  selectedDistrict: District;
+  onSelectDistrict: (district: District) => void;
   lang: "bn" | "en";
 }
 
 export const DistrictModal: React.FC<DistrictModalProps> = ({
   isOpen,
   onClose,
-  selectedDistrictId,
+  selectedDistrict,
   onSelectDistrict,
-  onUseGps,
   lang
 }) => {
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedDivision, setSelectedDivision] = useState<string>("all");
-  const [isGpsLoading, setIsGpsLoading] = useState(false);
-  const [gpsError, setGpsError] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedDivision, setSelectedDivision] = useState<string>("All");
+
+  const divisions = [
+    "All",
+    "Dhaka",
+    "Chittagong",
+    "Rajshahi",
+    "Khulna",
+    "Barisal",
+    "Sylhet",
+    "Rangpur",
+    "Mymensingh"
+  ];
+
+  const filteredDistricts = useMemo(() => {
+    return BANGLADESH_DISTRICTS.filter((d) => {
+      const matchesSearch =
+        d.nameBn.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        d.nameEn.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        d.id.toLowerCase().includes(searchQuery.toLowerCase());
+
+      const matchesDivision =
+        selectedDivision === "All" || d.divisionEn.toLowerCase() === selectedDivision.toLowerCase();
+
+      return matchesSearch && matchesDivision;
+    });
+  }, [searchQuery, selectedDivision]);
 
   if (!isOpen) return null;
 
-  const divisions = [
-    { id: "all", bn: "সকল", en: "All" },
-    { id: "ঢাকা", bn: "ঢাকা", en: "Dhaka" },
-    { id: "ময়মনসিংহ", bn: "ময়মনসিংহ", en: "Mymensingh" },
-    { id: "চট্টগ্রাম", bn: "চট্টগ্রাম", en: "Chattogram" },
-    { id: "সিলেট", bn: "সিলেট", en: "Sylhet" },
-    { id: "রাজশাহী", bn: "রাজশাহী", en: "Rajshahi" },
-    { id: "রংপুর", bn: "রংপুর", en: "Rangpur" },
-    { id: "খুলনা", bn: "খুলনা", en: "Khulna" },
-    { id: "বরিশাল", bn: "বরিশাল", en: "Barishal" },
-  ];
-
-  const filteredDistricts = BANGLADESH_DISTRICTS.filter((d) => {
-    const matchesSearch =
-      d.nameBn.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      d.nameEn.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesDivision =
-      selectedDivision === "all" || d.divisionBn === selectedDivision;
-    return matchesSearch && matchesDivision;
-  });
-
-  const handleGpsDetect = () => {
-    if (!navigator.geolocation) {
-      setGpsError(lang === "bn" ? "আপনার ব্রাউজার লোকেশন সাপোর্ট করে না" : "Geolocation not supported");
-      return;
-    }
-
-    setIsGpsLoading(true);
-    setGpsError(null);
-
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setIsGpsLoading(false);
-        onUseGps(pos.coords.latitude, pos.coords.longitude);
-        onClose();
-      },
-      (err) => {
-        setIsGpsLoading(false);
-        setGpsError(
-          lang === "bn"
-            ? "লোকেশন সনাক্ত করা সম্ভব হয়নি। অনুগ্রহ করে পারমিশন দিন।"
-            : "Could not detect location. Please grant permission."
-        );
-      },
-      { timeout: 10000 }
-    );
-  };
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-emerald-950/70 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-emerald-100 overflow-hidden">
-        {/* Modal Header */}
-        <div className="px-6 py-4 bg-emerald-900 text-white flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-sky-100 flex flex-col max-h-[85vh] overflow-hidden animate-drop-down">
+        {/* Header */}
+        <div className="px-6 py-5 bg-gradient-to-r from-sky-500 to-cyan-500 text-white flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <MapPin className="w-5 h-5 text-amber-400" />
+            <MapPin className="w-5 h-5" />
             <h3 className="text-lg font-bold">
-              {lang === "bn" ? "জেলা বা অবস্থান নির্বাচন করুন" : "Select District or Location"}
+              {lang === "bn" ? "বাংলাদেশের ৬৪ জেলা নির্বাচন" : "Select Bangladesh District"}
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded-full text-emerald-200 hover:text-white hover:bg-emerald-800 transition-colors"
+            className="p-1 rounded-full text-white/80 hover:text-white hover:bg-white/20 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* GPS Quick Action */}
-        <div className="p-4 bg-emerald-50 border-b border-emerald-100">
-          <button
-            onClick={handleGpsDetect}
-            disabled={isGpsLoading}
-            className="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm flex items-center justify-center space-x-2 transition-all shadow-sm"
-          >
-            <Navigation className={`w-4 h-4 text-amber-300 ${isGpsLoading ? "animate-spin" : ""}`} />
-            <span>
-              {isGpsLoading
-                ? (lang === "bn" ? "সনাক্ত করা হচ্ছে..." : "Detecting...")
-                : (lang === "bn" ? "আমার বর্তমান GPS অবস্থান স্বয়ংক্রিয়ভাবে নিন" : "Auto-detect my current GPS location")}
-            </span>
-          </button>
-          {gpsError && <p className="text-xs text-red-600 mt-2 text-center">{gpsError}</p>}
-        </div>
-
-        {/* Search & Divisions */}
-        <div className="p-4 border-b border-gray-100 space-y-3">
+        {/* Search & Division Filter */}
+        <div className="p-4 border-b border-sky-100 bg-sky-50/30 space-y-3">
           <div className="relative">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-sky-500 absolute left-3.5 top-3" />
             <input
               type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder={lang === "bn" ? "জেলার নাম দিয়ে খুঁজুন (যেমন: ঢাকা, দেওয়ানগঞ্জ, চট্টগ্রাম)..." : "Search district..."}
-              className="w-full pl-9 pr-4 py-2 border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600 border-gray-200"
+              placeholder={lang === "bn" ? "জেলার নাম দিয়ে খুঁজুন (যেমন: ঢাকা, দেওয়ানগঞ্জ)..." : "Search district..."}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-sky-200 focus:outline-none focus:ring-2 focus:ring-sky-400 bg-white text-sm"
             />
           </div>
 
-          <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 text-xs no-scrollbar">
+          {/* Division Chips */}
+          <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 no-scrollbar text-xs">
             {divisions.map((div) => (
               <button
-                key={div.id}
-                onClick={() => setSelectedDivision(div.id)}
-                className={`px-3 py-1.5 rounded-lg whitespace-nowrap font-medium transition-colors ${
-                  selectedDivision === div.id
-                    ? "bg-emerald-800 text-amber-300 shadow-sm"
-                    : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                key={div}
+                onClick={() => setSelectedDivision(div)}
+                className={`px-3 py-1.5 rounded-full whitespace-nowrap font-medium transition-colors ${
+                  selectedDivision === div
+                    ? "bg-sky-500 text-white shadow-sm shadow-sky-200 font-bold"
+                    : "bg-white text-slate-600 hover:bg-sky-50 border border-sky-100"
                 }`}
               >
-                {lang === "bn" ? div.bn : div.en}
+                {div === "All" ? (lang === "bn" ? "সব বিভাগ" : "All") : div}
               </button>
             ))}
           </div>
         </div>
 
         {/* District Grid */}
-        <div className="p-4 overflow-y-auto flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <div className="p-4 overflow-y-auto flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
           {filteredDistricts.map((d) => {
-            const isSelected = selectedDistrictId === d.id;
+            const isSelected = selectedDistrict.id === d.id;
             return (
               <button
                 key={d.id}
                 onClick={() => {
-                  onSelectDistrict(d.id);
+                  onSelectDistrict(d);
                   onClose();
                 }}
-                className={`p-3 rounded-xl text-left border transition-all flex items-center justify-between ${
+                className={`flex items-center justify-between p-3 rounded-2xl text-left border transition-all ${
                   isSelected
-                    ? "border-emerald-700 bg-emerald-50 text-emerald-950 font-bold shadow-sm"
-                    : "border-gray-200 hover:border-emerald-400 hover:bg-emerald-50/40 text-gray-800"
+                    ? "bg-sky-500 text-white border-sky-500 shadow-md shadow-sky-200"
+                    : "bg-white hover:bg-sky-50/70 border-sky-100 text-slate-800"
                 }`}
               >
                 <div>
-                  <p className="text-sm font-semibold">{lang === "bn" ? d.nameBn : d.nameEn}</p>
-                  <p className="text-[11px] text-gray-500">{lang === "bn" ? d.divisionBn : d.divisionEn}</p>
+                  <h4 className="font-bold text-sm">
+                    {lang === "bn" ? d.nameBn : d.nameEn}
+                  </h4>
+                  <p className={`text-[11px] ${isSelected ? "text-sky-100" : "text-slate-400"}`}>
+                    {lang === "bn" ? d.divisionBn : d.divisionEn} বিভাগ
+                  </p>
                 </div>
-                {isSelected && <Check className="w-4 h-4 text-emerald-700 shrink-0" />}
+                {isSelected && <Check className="w-4 h-4 text-white" />}
               </button>
             );
           })}
-          {filteredDistricts.length === 0 && (
-            <div className="col-span-full py-8 text-center text-gray-500 text-sm">
-              {lang === "bn" ? "কোনো জেলা খুঁজে পাওয়া যায়নি।" : "No districts found."}
-            </div>
-          )}
+        </div>
+
+        {/* Footer */}
+        <div className="p-4 border-t border-sky-100 bg-sky-50/30 flex items-center justify-between text-xs text-slate-500">
+          <span>মোট ৬৪ জেলা অন্তর্ভুক্ত রয়েছে</span>
+          <button
+            onClick={onClose}
+            className="px-4 py-2 rounded-xl bg-sky-500 text-white hover:bg-sky-600 font-semibold"
+          >
+            {lang === "bn" ? "ঠিক আছে" : "Done"}
+          </button>
         </div>
       </div>
     </div>

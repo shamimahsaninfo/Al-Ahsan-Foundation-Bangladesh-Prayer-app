@@ -1,4 +1,7 @@
-// Synthesizes a soothing Islamic harmonic chime using Web Audio API
+// Synthesizes a soothing Islamic harmonic chime or alarm using Web Audio API
+let activeAudioCtx: AudioContext | null = null;
+let activeAlarmInterval: NodeJS.Timeout | null = null;
+
 export function playIslamicChime() {
   if (typeof window === "undefined") return;
 
@@ -7,27 +10,54 @@ export function playIslamicChime() {
     if (!AudioContextClass) return;
 
     const ctx = new AudioContextClass();
+    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6 (Bright sky-like celestial chord)
 
-    const notes = [440, 554.37, 659.25, 880]; // A4, C#5, E5, A5 (Soothing meditative chord)
     notes.forEach((freq, idx) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
 
       osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.15);
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
 
-      gain.gain.setValueAtTime(0, ctx.currentTime + idx * 0.15);
-      gain.gain.linearRampToValueAtTime(0.2, ctx.currentTime + idx * 0.15 + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.15 + 1.8);
+      gain.gain.setValueAtTime(0, ctx.currentTime + idx * 0.12);
+      gain.gain.linearRampToValueAtTime(0.25, ctx.currentTime + idx * 0.12 + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.12 + 1.8);
 
       osc.connect(gain);
       gain.connect(ctx.destination);
 
-      osc.start(ctx.currentTime + idx * 0.15);
-      osc.stop(ctx.currentTime + idx * 0.15 + 2.0);
+      osc.start(ctx.currentTime + idx * 0.12);
+      osc.stop(ctx.currentTime + idx * 0.12 + 2.0);
     });
   } catch (err) {
     console.error("Audio playback error:", err);
+  }
+}
+
+// 30-Minute Continuous Alarm player with Stop capability
+export function startContinuousAlarm(onTick?: () => void) {
+  if (typeof window === "undefined") return;
+  stopContinuousAlarm();
+
+  playIslamicChime();
+  if (onTick) onTick();
+
+  activeAlarmInterval = setInterval(() => {
+    playIslamicChime();
+    if (onTick) onTick();
+  }, 4000); // repeats every 4 seconds until stopped
+}
+
+export function stopContinuousAlarm() {
+  if (activeAlarmInterval) {
+    clearInterval(activeAlarmInterval);
+    activeAlarmInterval = null;
+  }
+  if (activeAudioCtx) {
+    try {
+      activeAudioCtx.close();
+    } catch {}
+    activeAudioCtx = null;
   }
 }
 
@@ -49,7 +79,7 @@ export async function requestNotificationPermission(): Promise<boolean> {
   return false;
 }
 
-export function sendBrowserNotification(title: string, body: string, iconUrl = "/favicon.ico") {
+export function sendBrowserNotification(title: string, body: string, iconUrl = "/manifest.json") {
   if (typeof window === "undefined" || !("Notification" in window)) return;
 
   if (Notification.permission === "granted") {

@@ -19,7 +19,7 @@ export interface UserPreferences {
   useGps: boolean;
   madhab: "hanafi" | "shafi";
   calculationMethod: "Karachi" | "MuslimWorldLeague" | "UmmAlQura" | "Egyptian" | "NorthAmerica";
-  leadTimeMinutes: 15 | 30 | 60; // 60 is standard as per spec
+  leadTimeMinutes: 15 | 30 | 60; // 30 is default
   remindersEnabled: boolean;
   soundEnabled: boolean;
   emailAlertsEnabled: boolean;

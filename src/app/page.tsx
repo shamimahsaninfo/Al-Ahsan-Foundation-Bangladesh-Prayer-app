@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { BANGLADESH_DISTRICTS } from "../data/bangladeshDistricts";
+import { BANGLADESH_DISTRICTS, District } from "../data/bangladeshDistricts";
 import { UserPreferences, UserProfile, PrayerName } from "../lib/types";
 import { calculatePrayerTimes, getDistrictById } from "../lib/prayerCalculator";
 import { Navbar } from "../components/Navbar";
@@ -15,18 +15,19 @@ import { DailyDuas } from "../components/DailyDuas";
 import { AuthModal } from "../components/AuthModal";
 import { AdminPanelModal } from "../components/AdminPanelModal";
 import { Footer } from "../components/Footer";
-import { playIslamicChime, sendBrowserNotification } from "../lib/audioNotification";
+import { playIslamicChime, sendBrowserNotification, startContinuousAlarm } from "../lib/audioNotification";
+import { saveUserPrayerSettings } from "../lib/supabase";
 
 export default function Home() {
   const [isClient, setIsClient] = useState(false);
 
-  // User Preferences State
+  // User Preferences State - Default lead time is 30 minutes
   const [prefs, setPrefs] = useState<UserPreferences>({
     districtId: "dhaka",
     useGps: false,
     madhab: "hanafi",
     calculationMethod: "Karachi",
-    leadTimeMinutes: 60,
+    leadTimeMinutes: 30, // 30 minutes advance alarm
     remindersEnabled: true,
     soundEnabled: true,
     emailAlertsEnabled: true,
@@ -44,7 +45,7 @@ export default function Home() {
   // User Profile State
   const [userProfile, setUserProfile] = useState<UserProfile>({
     isLoggedIn: true,
-    name: "Al-Ahsan Foundation Member",
+    name: "Al-Ahsan Member",
     email: "supportalahsanai@gmail.com",
     avatarUrl: "",
     createdAt: new Date().toISOString(),
@@ -56,7 +57,7 @@ export default function Home() {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [systemAnnouncement, setSystemAnnouncement] = useState(
-    "আলহামদুলিল্লাহ! আল-আহসান ফাউন্ডেশন বাংলাদেশ-এর অফিসিয়াল স্মার্ট সালাহ রিমাইন্ডার ওয়েবসাইটে আপনাকে স্বাগতম।"
+    "আলহামদুলিল্লাহ! আল-আহসান ফাউন্ডেশন বাংলাদেশ স্মার্ট সালাহ ও ৩০ মিনিট আজান অ্যালার্ম সিস্টেমে স্বাগতম।"
   );
 
   // Load preferences from localStorage on mount
@@ -83,6 +84,10 @@ export default function Home() {
       if (typeof window !== "undefined") {
         try {
           localStorage.setItem("alahsan_prayer_prefs", JSON.stringify(next));
+          // Also sync to Supabase if logged in
+          if (userProfile.email) {
+            saveUserPrayerSettings(userProfile.email, next);
+          }
         } catch (e) {}
       }
       return next;
@@ -100,6 +105,7 @@ export default function Home() {
     if (typeof window !== "undefined") {
       try {
         localStorage.setItem("alahsan_prayer_user", JSON.stringify(newProfile));
+        saveUserPrayerSettings(email, prefs);
       } catch (e) {}
     }
   };
@@ -118,16 +124,17 @@ export default function Home() {
     }
   };
 
-  const handleTogglePrayerReminder = (id: PrayerName) => {
+  const handleTogglePrayerReminder = (id: PrayerName | string) => { const prayerKey = id as PrayerName;
     updatePrefs({
       perPrayerReminders: {
         ...prefs.perPrayerReminders,
-        [id]: !prefs.perPrayerReminders[id],
+        [prayerKey]: !prefs.perPrayerReminders[prayerKey],
       },
     });
   };
 
-  const handleSelectDistrict = (id: string) => {
+  const handleSelectDistrict = (district: District | string) => {
+    const id = typeof district === "string" ? district : district.id;
     updatePrefs({ districtId: id, useGps: false });
   };
 
@@ -140,7 +147,7 @@ export default function Home() {
   const prayerData = calculatePrayerTimes(now, prefs);
   const currentDistrict = getDistrictById(prefs.districtId);
 
-  // Background reminder scheduler check every minute
+  // Background reminder scheduler check every 30 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       const currentTime = new Date().getTime();
@@ -150,18 +157,20 @@ export default function Home() {
         const diff = Math.abs(currentTime - targetAlertTime);
         // within 30 seconds
         if (diff < 30000) {
-          if (prefs.soundEnabled) playIslamicChime();
+          if (prefs.soundEnabled) startContinuousAlarm();
           if (prefs.pushNotificationsEnabled) {
             sendBrowserNotification(
-              prefs.language === "bn" ? `🕌 ${prayer.nameBn} নামাজের প্রস্তুতি নিন` : `🕌 Prepare for ${prayer.nameEn} Salah`,
               prefs.language === "bn"
-                ? `${prayer.nameBn} নামাজের সময় হতে আর ${prefs.leadTimeMinutes} মিনিট বাকি। অনুগ্রহ করে প্রস্তুতি গ্রহণ করুন।`
+                ? `🕌 ${prayer.nameBn} নামাজের আর ৩০ মিনিট বাকি`
+                : `🕌 30 Minutes until ${prayer.nameEn} Salah`,
+              prefs.language === "bn"
+                ? `${prayer.nameBn} নামাজের সময় হতে আর ${prefs.leadTimeMinutes} মিনিট বাকি। অনুগ্রহ করে ওজু করে প্রস্তুতি গ্রহণ করুন।`
                 : `${prefs.leadTimeMinutes} minutes left until ${prayer.nameEn}. Please prepare for prayer.`
             );
           }
         }
       });
-    }, 45000);
+    }, 30000);
 
     return () => clearInterval(timer);
   }, [prayerData, prefs]);
@@ -170,7 +179,7 @@ export default function Home() {
   const nextPrayerName = nextPrayerObj ? (prefs.language === "bn" ? nextPrayerObj.nameBn : nextPrayerObj.nameEn) : "";
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen bg-white text-slate-800">
       {/* Navigation */}
       <Navbar
         currentDistrict={currentDistrict}
@@ -210,7 +219,7 @@ export default function Home() {
             <PrayerCards
               prayers={prayerData.prayers}
               lang={prefs.language}
-              onTogglePrayerReminder={handleTogglePrayerReminder}
+              onToggleReminder={handleTogglePrayerReminder}
             />
 
             <OneHourAlertSpotlight
@@ -222,7 +231,6 @@ export default function Home() {
             />
 
             <TasbeehAndQibla
-              qiblaAngle={prayerData.qiblaAngle}
               districtName={prefs.language === "bn" ? currentDistrict.nameBn : currentDistrict.nameEn}
               lang={prefs.language}
             />
@@ -241,21 +249,21 @@ export default function Home() {
               nextPrayerName={nextPrayerName}
             />
             <div className="max-w-5xl mx-auto px-4 pb-8">
-              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-100">
-                <h3 className="text-xl font-bold text-emerald-950 mb-4">
-                  {prefs.language === "bn" ? "ওয়াক্তভিত্তিক সতর্কবার্তা নিয়ন্ত্রণ" : "Individual Prayer Reminders"}
+              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-sky-100/60 border border-sky-100">
+                <h3 className="text-xl font-bold text-slate-900 mb-4">
+                  {prefs.language === "bn" ? "ওয়াক্তভিত্তিক সতর্কবার্তা নিয়ন্ত্রণ" : "Individual Prayer Reminders"}
                 </h3>
                 <div className="space-y-3">
                   {prayerData.prayers.map((prayer) => (
                     <div
                       key={prayer.id}
-                      className="flex items-center justify-between p-4 rounded-xl bg-emerald-50/50 border border-emerald-100"
+                      className="flex items-center justify-between p-4 rounded-2xl bg-sky-50/50 border border-sky-100"
                     >
                       <div>
-                        <h4 className="font-bold text-gray-900">
+                        <h4 className="font-bold text-slate-900">
                           {prefs.language === "bn" ? prayer.nameBn : prayer.nameEn} ({prayer.arabic})
                         </h4>
-                        <p className="text-xs text-gray-500 font-mono">{prayer.timeFormatted}</p>
+                        <p className="text-xs text-sky-700 font-mono font-bold">{prayer.timeFormatted}</p>
                       </div>
                       <label className="relative inline-flex items-center cursor-pointer">
                         <input
@@ -264,7 +272,7 @@ export default function Home() {
                           onChange={() => handleTogglePrayerReminder(prayer.id as PrayerName)}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                        <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sky-500"></div>
                       </label>
                     </div>
                   ))}
@@ -277,14 +285,12 @@ export default function Home() {
         {activeTab === "calendar" && (
           <MonthlyCalendar
             currentDistrict={currentDistrict}
-            prefs={prefs}
             lang={prefs.language}
           />
         )}
 
         {activeTab === "tasbeeh" && (
           <TasbeehAndQibla
-            qiblaAngle={prayerData.qiblaAngle}
             districtName={prefs.language === "bn" ? currentDistrict.nameBn : currentDistrict.nameEn}
             lang={prefs.language}
           />
@@ -302,9 +308,8 @@ export default function Home() {
       <DistrictModal
         isOpen={isDistrictModalOpen}
         onClose={() => setIsDistrictModalOpen(false)}
-        selectedDistrictId={prefs.districtId}
+        selectedDistrict={currentDistrict}
         onSelectDistrict={handleSelectDistrict}
-        onUseGps={handleUseGps}
         lang={prefs.language}
       />
 
@@ -321,8 +326,6 @@ export default function Home() {
         isOpen={isAdminModalOpen}
         onClose={() => setIsAdminModalOpen(false)}
         lang={prefs.language}
-        announcement={systemAnnouncement}
-        onUpdateAnnouncement={setSystemAnnouncement}
       />
     </div>
   );
