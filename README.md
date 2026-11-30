@@ -1,278 +1,672 @@
-# Al-Ahsan-Foundation-Bangladesh-Prayer-app
-Prayer
-হ্যাঁ, সম্পূর্ণ বুঝেছি। আপনি এমন একটি স্মার্ট নামাজের সময়সূচি ও প্রস্তুতিমূলক সতর্কীকরণ অ্যাপ তৈরি করতে চান, যেখানে একজন গ্রাহক Google দিয়ে অ্যাকাউন্ট খুলবেন। এরপর তাঁর অবস্থান অনুযায়ী পাঁচ ওয়াক্ত নামাজের সময় নির্ধারিত হবে এবং প্রত্যেক ওয়াক্তের এক ঘণ্টা আগে Gmail-এ ইমেইল ও মোবাইলে নোটিফিকেশন পাঠানো হবে।
+PROJECT MASTER PROMPT
 
-আমি পুরো প্রজেক্টের পরিকল্পনাটি সাজিয়ে দিচ্ছি।
+Smart Salah Reminder – Al Ahsan Foundation Bangladesh
 
-### প্রজেক্ট পরিকল্পনা: Smart Salah Reminder
+Build a complete, production-ready Islamic Prayer Time, Reminder, and Muslim Utility Web Application for Al Ahsan Foundation Bangladesh.
 
-![My Sakina App - Your Spiritual Companion | Prayer Times & Daily Inspiration](https://images.openai.com/static-rsc-4/nLgm1ZxnXVphjsoDYWrlFfF0pzi7ukBUimYmkJAFO5ntbVDi7mH_IO_E5wwF3IDyfRic0dkQl0aeF0gWE_Gmi1nFAUzwSdN_a8lZ6fb5jqw0xJsYYGbGaAynhN2fsInWl3CEaithEATLoBZvqFJjeHC7Xbk3zb9jn0rA8uvFh5XTLXYls3YBo3Wc7DWm6Cox?purpose=fullsize)
+The application must be fully functional, responsive, modern, secure, and installable as a Progressive Web App (PWA).
 
-![PrayFocus - Never Miss Salah Again | Islamic Prayer App](https://images.openai.com/static-rsc-4/2wrbdfTZGWdWqHef1XQ8LmnoRjI8LSP0jmjCbsqcE-dZLEbydGchlMu6KuGtAj4789q1epZHGcoDiri-Vuj7R35lbp1x-talZxCQWQErWTISyRbJ6U_LIzr0tHLrv5BXhB88m1rBZ0R2uKr7mMlIR8W50UlgDXqdzKhBH1MWw0zwNGrsdMQLL70qnKDUqWfL?purpose=fullsize)
+Reference website:
+https://alahsanfoundationbangladeshprayeraa.vercel.app/
 
-![Muslim Companion — Prayer Times, Quran, Azkar & Islamic Guidance](https://images.openai.com/static-rsc-4/gMWKTuEmW0Cb08g_rNJjTW8Fy6io5ETkvjMvRdVRnLS3YdociDGuYypCjq7slOQGMOjgaMlimdGmpTzWb3gJhUXedP96PKaSZNA7IQukv2kaZTD3pa3J6rh1mmjrADk-MINbwiYf0SFFj39Xz2mkrZUPbF1Ip7jFP9K9JgojkZ9PX-7Z75XYvkb5Q_BEJCFh?purpose=fullsize)
+First inspect the reference website if accessible. Use it as a design and branding reference. Do not assume its existing code or database is available.
 
-### ১. অ্যাকাউন্ট ও লগইন ব্যবস্থা
+IMPORTANT TECHNOLOGY RULE:
+Use Lovable for application development and Supabase as the single primary backend and database platform.
 
-* Gmail দিয়ে Sign in with Google।
+Do not use Firebase.
+Do not create a separate Firebase database.
+All application data must be stored in Supabase PostgreSQL.
 
-* নতুন গ্রাহকের অ্যাকাউন্ট স্বয়ংক্রিয়ভাবে তৈরি হবে।
+1. TECHNOLOGY STACK
 
-* নাম, Gmail ঠিকানা ও প্রোফাইল সংরক্ষণ হবে।
+Frontend:
 
-* গ্রাহক নিজের অ্যাকাউন্ট থেকে লগআউট করতে পারবেন।
+- React
+- TypeScript
+- Tailwind CSS
+- Modern responsive UI
+- PWA support
 
-* ভুল বা অননুমোদিত প্রবেশ ঠেকাতে নিরাপদ Authentication থাকবে।
+Backend:
 
-### ২. নামাজের সময় নির্ধারণ
+- Supabase PostgreSQL
+- Supabase Authentication
+- Supabase Storage
+- Supabase Edge Functions
+- Supabase Row Level Security (RLS)
+- Supabase Scheduled Functions or pg_cron where appropriate
 
-অ্যাপটিতে পাঁচ ওয়াক্ত নামাজের সময় দেখানো হবে।
+Deployment:
 
-* ফজর
+- Vercel compatible
+- Custom domain compatible
+- HTTPS enabled
 
-* যোহর
+External integrations:
 
-* আসর
+- Google OAuth for Gmail-based login
+- Email delivery provider such as Resend
+- Web Push Notification service
+- Prayer time calculation API or reliable calculation library
+- Maps/geolocation service
+- Voice calling provider with API support in Bangladesh
 
-* মাগরিব
+All API keys and secrets must be stored securely in server-side environment variables or Supabase Secrets.
 
-* এশা
+2. AUTHENTICATION AND USER ACCOUNTS
 
-সময় নির্ধারণের জন্য দুটি পদ্ধতি থাকবে:
+Implement a complete authentication system.
 
-* GPS বা লোকেশন অনুমতি নিয়ে স্বয়ংক্রিয়ভাবে সময় নির্ধারণ।
+Features:
 
-* গ্রাহক নিজে জেলা বা শহর নির্বাচন করতে পারবেন।
+- Sign up using Google account.
+- Sign in using Google account.
+- Secure user sessions.
+- User profile creation automatically.
+- User profile editing.
+- User logout.
+- Account deletion request.
+- Email verification where applicable.
+- Phone number verification for calling features.
+- Password recovery if password-based authentication is enabled.
 
-নামাজের সময় গণনার পদ্ধতি এবং আসরের হিসাবের নিয়ম পরিবর্তনের অপশন থাকবে।
+Every registered user must have an individual profile.
 
-### ৩. এক ঘণ্টা আগে প্রস্তুতিমূলক সতর্কবার্তা
+User profile fields:
 
-এটাই হবে অ্যাপের প্রধান ফিচার।
+- Full name
+- Email address
+- Phone number
+- Profile image
+- Country
+- Division
+- District
+- City
+- Preferred language
+- Time zone
+- Account creation date
+- Notification preferences
 
-প্রত্যেক নামাজের নির্ধারিত সময়ের ঠিক ৬০ মিনিট আগে গ্রাহককে সতর্ক করা হবে।
+Use Supabase Authentication and Google OAuth. Never request or store a user's Gmail password.
 
-উদাহরণ:
+3. PRAYER TIME SYSTEM
 
-### নামাজের প্রস্তুতির সময়সূচি
+Implement accurate daily prayer schedules for:
 
-নমুনা সময়সূচি — প্রকৃত সময় লোকেশন অনুযায়ী পরিবর্তিত হবে
+1. Fajr
+2. Dhuhr
+3. Asr
+4. Maghrib
+5. Isha
 
-ফজর
+Features:
 
-নামাজের সময়: ৪:৩০ AM
+- Automatic location detection with user permission.
+- Manual country, district, and city selection.
+- Latitude and longitude support.
+- Bangladesh location support.
+- Daily prayer schedule.
+- Monthly prayer calendar.
+- Next prayer countdown.
+- Current prayer indicator.
+- Remaining time until the next prayer.
+- Prayer time calculation method selection.
+- Asr calculation method selection.
+- Time zone support.
+- Manual adjustment settings where appropriate.
 
-সতর্কবার্তা
+Never display invented prayer times.
 
-৩:৩০ AM
+Use a reliable prayer calculation library or API and clearly identify the calculation method.
 
-যোহর
+Refresh prayer schedules when the user's location, date, or calculation settings change.
 
-নামাজের সময়: ১২:১৫ PM
+4. MAIN FEATURE: ONE-HOUR PRAYER REMINDERS
 
-সতর্কবার্তা
+This is the most important feature.
 
-১১:১৫ AM
+Automatically send a preparation reminder exactly 60 minutes before each prayer.
 
-আসর
+The five daily reminders are:
 
-নামাজের সময়: ৪:০০ PM
+- One hour before Fajr.
+- One hour before Dhuhr.
+- One hour before Asr.
+- One hour before Maghrib.
+- One hour before Isha.
 
-সতর্কবার্তা
+Every user should receive reminders according to their own location and local time zone.
 
-৩:০০ PM
+Default setting:
 
-মাগরিব
+- Email reminders enabled for registered users.
+- Push notifications enabled after permission is granted.
+- Automatic voice calls available as an optional feature after explicit user consent.
 
-নামাজের সময়: ৫:৪৫ PM
+Users can customize their preferences.
 
-সতর্কবার্তা
+Reminder intervals:
 
-৪:৪৫ PM
+- 60 minutes before.
+- 30 minutes before.
+- 15 minutes before.
+- 10 minutes before.
+- 5 minutes before.
 
-এশা
+Users can enable or disable reminders separately for each prayer.
 
-নামাজের সময়: ৭:১৫ PM
+Prevent duplicate reminders. Every scheduled reminder must have a unique identifier and delivery status.
 
-সতর্কবার্তা
+If a prayer time changes, update the corresponding future reminders.
 
-৬:১৫ PM
+5. EMAIL NOTIFICATION SYSTEM
 
-প্রতিটি সতর্কবার্তা সংশ্লিষ্ট নামাজের এক ঘণ্টা আগে পাঠানো হবে।
+Use a transactional email service such as Resend.
 
-ইমেইলের নমুনা:
+Send reminder emails to each registered user's verified email address.
+
+Example email:
+
+Subject: Fajr Prayer Reminder – Prepare for Salah
+
+Assalamu Alaikum,
+
+The time for Fajr prayer is approaching.
+
+There is approximately one hour remaining before Fajr.
+
+Please prepare for your prayer.
+
+May Allah grant us the ability to perform our prayers on time.
 
 Smart Salah Reminder
+Al Ahsan Foundation Bangladesh
 
-Subject: ফজরের নামাজের প্রস্তুতি নিন
+Email requirements:
 
-আসসালামু আলাইকুম।
+- Professional Islamic email template.
+- User's name where available.
+- Correct prayer name.
+- Correct prayer time.
+- Reminder time.
+- Mobile-friendly email design.
+- Delivery status tracking.
+- Failed email logs.
+- Retry mechanism for temporary failures.
+- User unsubscribe and notification preferences.
 
-ফজরের নামাজের সময় হতে আর এক ঘণ্টা বাকি।
+Do not expose API keys or private user information.
 
-অনুগ্রহ করে নামাজের প্রস্তুতি গ্রহণ করুন।
+6. MOBILE PUSH NOTIFICATIONS
 
-আল্লাহ আমাদের সবাইকে সময়মতো নামাজ আদায় করার তাওফিক দান করুন।
+Implement Web Push Notifications and PWA notification support.
 
-Smart Salah Reminder System
+Features:
 
-### ৪. নোটিফিকেশন ব্যবস্থা
+- Request notification permission.
+- Register device subscription.
+- Save subscription securely in Supabase.
+- Send prayer reminders.
+- Handle expired subscriptions.
+- Allow users to disable notifications.
+- Notification history.
+- Click notification to open the relevant prayer page.
 
-গ্রাহক তিনভাবে সতর্কবার্তা পাবেন:
+Explain clearly that browser and device notification permissions are required.
 
-* Gmail: গ্রাহকের ইমেইল ঠিকানায় স্বয়ংক্রিয় বার্তা।
+Do not promise delivery when the device, browser, or notification service cannot receive notifications.
 
-* মোবাইল Push Notification: ফোনে সরাসরি নোটিফিকেশন।
+7. AUTOMATIC VOICE CALL REMINDER
 
-* ওয়েব নোটিফিকেশন: ওয়েবসাইট খোলা থাকলে ব্রাউজারে সতর্কবার্তা।
+Implement an optional automated voice-call reminder system.
 
-একটি গুরুত্বপূর্ণ বিষয়: Gmail-এ ইমেইল পাঠানো এবং মোবাইলে Push Notification পাঠানো আলাদা ব্যবস্থা। Gmail অ্যাপের সাধারণ ইমেইল নোটিফিকেশনও ব্যবহারকারীকে চালু রাখতে হবে। Push Notification-এর জন্য আলাদা অনুমতি নিতে হবে।
+This is an important additional feature.
 
-### ৫. গ্রাহকের নিজস্ব সেটিংস
+A user can voluntarily enable automatic phone calls.
 
-প্রত্যেক গ্রাহক নিজের পছন্দমতো সেটিংস পরিবর্তন করতে পারবেন।
+Features:
 
-* সতর্কবার্তা চালু বা বন্ধ।
+- Phone number registration.
+- Phone number verification.
+- Explicit consent before enabling calls.
+- One-hour-before-prayer voice call.
+- Separate call settings for each prayer.
+- Enable or disable automatic calls.
+- Call delivery status.
+- Failed call logs.
+- Retry rules with strict limits.
+- User opt-out at any time.
+- Admin controls for enabling or disabling the service.
 
-* ইমেইল চালু বা বন্ধ।
+Example voice message in Bangla:
 
-* Push Notification চালু বা বন্ধ।
+"আসসালামু আলাইকুম। এটি আল আহসান ফাউন্ডেশনের নামাজের প্রস্তুতিমূলক স্মরণবার্তা। আপনার [নামাজের নাম] নামাজের সময় হতে আর এক ঘণ্টা বাকি। অনুগ্রহ করে নামাজের প্রস্তুতি গ্রহণ করুন। ধন্যবাদ।"
 
-* এক ঘণ্টা আগে, ৩০ মিনিট আগে বা ১৫ মিনিট আগে সতর্কবার্তা।
+Support Bangla and English voice messages.
 
-* পাঁচ ওয়াক্তের মধ্যে নির্দিষ্ট কোনো নামাজের সতর্কবার্তা বন্ধ।
+Use a compatible voice-call provider with verified support for Bangladesh phone numbers.
 
-* লোকেশন পরিবর্তন।
+Do not pretend that calls are working until the provider is configured, credentials are supplied, and a real test call succeeds.
 
-* সময় গণনার পদ্ধতি পরিবর্তন।
+Voice calls may involve additional costs. Display this clearly and obtain user consent.
 
-### ৬. অ্যাডমিন ড্যাশবোর্ড
+Do not repeatedly call users who have disabled the feature.
 
-অ্যাপের মালিক হিসেবে আপনার জন্য আলাদা Admin Panel থাকবে।
+8. USER DASHBOARD
 
-এখান থেকে আপনি দেখতে পারবেন:
+Create a beautiful user dashboard.
 
-* মোট নিবন্ধিত গ্রাহক।
+Show:
 
-* আজ কতজন ব্যবহারকারী সক্রিয়।
+- Greeting with user's name.
+- Today's date.
+- Hijri date.
+- User's current location.
+- Five daily prayer times.
+- Next prayer countdown.
+- Current prayer status.
+- Reminder status.
+- Notification settings summary.
+- Recent reminder history.
+- Quick access to Quran, Qibla, Tasbih, and Islamic calendar.
 
-* কতটি ইমেইল পাঠানো হয়েছে।
+Use a clean Islamic visual style with excellent mobile usability.
 
-* কতটি নোটিফিকেশন পাঠানো হয়েছে।
+9. REMINDER SETTINGS PAGE
 
-* ইমেইল পাঠাতে কোনো সমস্যা হয়েছে কি না।
+Allow users to control:
 
-* গ্রাহকদের অ্যাকাউন্ট ও সতর্কবার্তার সেটিংস।
+- Email reminders.
+- Push notifications.
+- Automatic phone calls.
+- Reminder intervals.
+- Individual prayer reminders.
+- Language preference.
+- Sound preference where supported.
+- Location.
+- Prayer calculation method.
+- Time zone.
 
-* সিস্টেমের কার্যক্রমের রিপোর্ট।
+All preferences must be saved in Supabase and restored after login.
 
-অ্যাডমিন চাইলে সব গ্রাহকের জন্য একটি সাধারণ ঘোষণা পাঠাতে পারবেন।
+10. ISLAMIC FEATURES
 
-### ৭. প্রযুক্তিগত কাঠামো
+Add the following modules:
 
-আমি এই প্রযুক্তিগুলো ব্যবহারের পরামর্শ দিচ্ছি:
+A. Quran:
 
-| প্রযুক্তি                           | কাজ                         |
-| ----------------------------------- | --------------------------- |
-| React / Next.js                     | ওয়েবসাইট ও ইউজার ইন্টারফেস |
-| Firebase Authentication             | Gmail লগইন                  |
-| Firestore                           | গ্রাহকের তথ্য ও সেটিংস      |
-| Firebase Cloud Messaging            | Push Notification           |
-| Cloud Functions / Scheduled Backend | নির্ধারিত সময়ে সতর্কবার্তা |
-| Email Service                       | Gmail ঠিকানায় ইমেইল পাঠানো |
-| Vercel                              | ওয়েবসাইট হোস্টিং           |
+- Surah list.
+- Arabic text.
+- Bengali translation.
+- English translation.
+- Audio recitation where reliable sources are available.
+- Bookmarking.
 
-বিশেষ প্রযুক্তিগত সিদ্ধান্ত: শুধু ওয়েবসাইট খোলা থাকলে রিমাইন্ডার পাঠানোর ব্যবস্থা করা যাবে না। সার্ভার-সাইড Scheduler দরকার, যাতে গ্রাহক ওয়েবসাইট বন্ধ রাখলেও নির্ধারিত সময়ে ইমেইল ও Push Notification পাঠানো যায়। একই সতর্কবার্তা যেন একাধিকবার না যায়, তার জন্যও ব্যবস্থা রাখতে হবে।
+B. Hadith:
 
-### ৮. নিরাপত্তা ও নির্ভরযোগ্যতা
+- Hadith collections.
+- Bengali translations.
+- Reference and source information.
 
-* Gmail পাসওয়ার্ড কখনো সংগ্রহ করা হবে না।
+C. Digital Tasbih:
 
-* ব্যবহারকারীর অনুমতি ছাড়া ইমেইল পাঠানো হবে না।
+- Digital counter.
+- Reset button.
+- Common Dhikr options.
+- Personal counter history.
 
-* প্রতিটি নামাজের জন্য একবারই সতর্কবার্তা পাঠানো হবে।
+D. Qibla Compass:
 
-* সময় পরিবর্তন হলে নতুন সময়সূচি তৈরি হবে।
+- Direction to Kaaba.
+- Device compass support where available.
+- Manual location fallback.
 
-* বাংলাদেশের সময় অঞ্চলসহ প্রতিটি ব্যবহারকারীর নিজস্ব টাইমজোন সমর্থন থাকবে।
+E. Islamic Calendar:
 
-* ইমেইল ব্যর্থ হলে লগ রাখা ও পুনরায় পাঠানোর নিয়ম থাকবে।
+- Hijri calendar.
+- Gregorian calendar.
+- Important Islamic dates.
+- Ramadan calendar.
 
-### ৯. ওয়েবসাইটের পেজসমূহ
+F. Ramadan:
 
-Home
+- Sehri time.
+- Iftar time.
+- Ramadan countdown.
+- Daily Ramadan calendar.
 
-আজকের পাঁচ ওয়াক্ত নামাজের সময়
+G. Prayer Tracker:
 
-Login / Register
+- Personal prayer tracking.
+- Daily and monthly history.
+- Private user data.
+- Optional personal statistics.
 
-Google Gmail Authentication
+Do not fabricate Quran verses, Hadith, references, or religious rulings. Use trustworthy sources and identify references clearly.
 
-Prayer Times
+11. ADMIN DASHBOARD
 
-দৈনিক ও মাসিক সময়সূচি
+Create a secure and separate Admin Dashboard.
 
-Reminder Settings
+Only authorized administrators can access it.
 
-সতর্কবার্তার সময় ও মাধ্যম
+Admin features:
 
-Location Settings
+Overview:
 
-শহর ও অবস্থান নির্বাচন
+- Total registered users.
+- Active users.
+- New registrations.
+- Total email reminders.
+- Total push notifications.
+- Total voice calls.
+- Failed deliveries.
+- System status.
 
-My Account
+User management:
 
-প্রোফাইল ও অ্যাকাউন্ট নিয়ন্ত্রণ
+- View users.
+- Search users.
+- Filter users.
+- View user profiles.
+- Manage account status.
+- View notification preferences.
+- View user activity logs.
 
-Admin Dashboard
+Notification management:
 
-গ্রাহক ও সিস্টেম পরিচালনা
+- Email delivery statistics.
+- Push delivery statistics.
+- Voice-call statistics.
+- Failed notification records.
+- Retry eligible failed deliveries.
+- Announcement management.
 
-### ১০. নির্মাণের ধাপ
+Content management:
 
-আমি প্রজেক্টটি এভাবে তৈরি করার পরামর্শ দিচ্ছি:
+- Manage announcements.
+- Manage Islamic content.
+- Manage help pages.
+- Manage contact information.
 
-* প্রথমে ওয়েবসাইটের ডিজাইন ও Gmail লগইন।
+System settings:
 
-* এরপর গ্রাহকের ডাটাবেজ ও প্রোফাইল।
+- Default reminder interval.
+- Default language.
+- Email provider settings status.
+- Voice provider settings status.
+- Prayer calculation defaults.
+- Application maintenance mode.
 
-* তারপর লোকেশন অনুযায়ী পাঁচ ওয়াক্তের সময় নির্ধারণ।
+Security:
 
-* এরপর এক ঘণ্টা আগে ইমেইল পাঠানোর ব্যবস্থা।
+- Role-based access control.
+- Admin audit logs.
+- Secure admin authorization.
+- Never rely only on hiding admin buttons in the frontend.
 
-* তারপর Push Notification।
+12. CONTACT AND SUPPORT
 
-* এরপর Admin Dashboard।
+Create a Contact Us page.
 
-* সবশেষে বাস্তব ব্যবহারকারীর মাধ্যমে পরীক্ষা এবং Vercel-এ Deploy।
+Features:
 
-### একটি গুরুত্বপূর্ণ সিদ্ধান্ত
+- Admin phone number.
+- Click-to-call button.
+- WhatsApp contact button.
+- Email contact.
+- Support request form.
+- Frequently Asked Questions.
 
-আপনার অ্যাপটি কেমনভাবে চালাতে চান, সেটি জানতে চাই। কারণ এর ওপর সম্পূর্ণ প্রযুক্তিগত কাঠামো নির্ভর করবে।
+The administrator must be able to update contact information from the Admin Dashboard.
 
-১. অ্যাপটি কোথায় ব্যবহার করা যাবে?
+13. DATABASE DESIGN IN SUPABASE
 
-শুধু ওয়েবসাইটে
+Create properly structured Supabase PostgreSQL tables.
 
-ওয়েবসাইট এবং Android অ্যাপ—দুটোতেই
+Required tables:
 
-ওয়েবসাইট, যা মোবাইলে অ্যাপের মতো ইনস্টল করা যাবে (PWA)
+1. profiles
+2. user_roles
+3. user_locations
+4. prayer_settings
+5. prayer_times
+6. reminder_preferences
+7. scheduled_reminders
+8. email_delivery_logs
+9. push_subscriptions
+10. push_delivery_logs
+11. verified_phone_numbers
+12. voice_call_preferences
+13. voice_call_logs
+14. notification_history
+15. announcements
+16. support_requests
+17. quran_bookmarks
+18. tasbih_records
+19. prayer_tracking
+20. admin_audit_logs
+21. application_settings
 
-২. ইমেইল সতর্কবার্তা কাদের কাছে যাবে?
+Use proper:
 
-প্রত্যেক লগইন করা গ্রাহকের কাছে
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Indexes.
+- Timestamps.
+- Data validation.
+- Relationships.
+- Row Level Security.
 
-শুধু যারা সতর্কবার্তা চালু রাখবেন
+Users must only access their own private data.
 
-সিদ্ধান্ত জমা দিন
+Administrators must have controlled access according to their assigned roles.
 
-এই দুইটি সিদ্ধান্ত জানালে পরবর্তী ধাপে আমি আপনার জন্য সম্পূর্ণ অ্যাপের নির্মাণ-উপযোগী Master Blueprint তৈরি করতে পারব।
+Never expose service-role keys to the frontend.
 
-18
+14. AUTOMATION AND SCHEDULING
 
-18
+Create a reliable server-side scheduling system.
 
-18
+Requirements:
 
-18
+- Calculate upcoming prayer times for registered users.
+- Generate future reminder jobs.
+- Execute scheduled jobs automatically.
+- Send emails.
+- Send push notifications.
+- Trigger optional voice calls.
+- Record each delivery result.
+- Prevent duplicate deliveries.
+- Handle time zone differences.
+- Handle daylight-saving changes where applicable.
+- Update schedules when prayer times change.
+- Retry temporary failures safely.
+- Avoid excessive API requests.
 
+The scheduler must continue operating even when users close the website.
+
+Do not depend on a browser tab being open.
+
+Use Supabase Edge Functions and a suitable scheduled execution mechanism.
+
+Use idempotency keys and database constraints to prevent duplicate delivery.
+
+15. PWA AND MOBILE EXPERIENCE
+
+Make the application installable on Android devices.
+
+Features:
+
+- Web app manifest.
+- Service worker.
+- Install prompt.
+- App icon.
+- Splash screen.
+- Responsive layouts.
+- Offline fallback.
+- Cached static assets.
+- Notification support where available.
+
+The application must work smoothly on:
+
+- Android phones.
+- iPhones where supported.
+- Tablets.
+- Desktop browsers.
+
+Clearly communicate any platform-specific notification limitations.
+
+16. UI/UX DESIGN
+
+Design a premium Islamic application.
+
+Design requirements:
+
+- Modern Islamic visual identity.
+- Clean dashboard.
+- Elegant typography.
+- Green, white, and subtle gold color palette.
+- Light mode.
+- Dark mode.
+- Responsive navigation.
+- Mobile bottom navigation.
+- Accessible buttons and forms.
+- Loading states.
+- Empty states.
+- Error states.
+- Success messages.
+
+Avoid clutter and unnecessary animations.
+
+All pages must have consistent branding.
+
+17. SECURITY AND PRIVACY
+
+Implement production-level security.
+
+Requirements:
+
+- Supabase RLS on all private tables.
+- Secure authentication.
+- Server-side validation.
+- Rate limiting for sensitive actions.
+- Secure API key storage.
+- Admin role protection.
+- Input sanitization.
+- Protection against unauthorized database access.
+- User data deletion support.
+- Notification consent management.
+- Privacy policy.
+- Terms of service.
+
+Do not expose private phone numbers, emails, or tokens publicly.
+
+18. DEVELOPMENT AND TESTING
+
+Do not build only a visual prototype.
+
+Build actual functional features.
+
+Development must happen in phases:
+
+Phase 1:
+
+- Project setup.
+- Supabase connection.
+- Authentication.
+- Database schema.
+- User profile.
+
+Phase 2:
+
+- Prayer time calculation.
+- Location management.
+- User dashboard.
+- Prayer calendar.
+
+Phase 3:
+
+- Reminder scheduler.
+- Email integration.
+- Push notification integration.
+
+Phase 4:
+
+- Optional voice-call integration.
+- Phone verification.
+- Call logs and preferences.
+
+Phase 5:
+
+- Islamic modules.
+- Admin Dashboard.
+- Contact and support.
+
+Phase 6:
+
+- Security testing.
+- RLS testing.
+- Notification testing.
+- Mobile testing.
+- PWA testing.
+- Deployment preparation.
+
+After each phase:
+
+- Check for errors.
+- Test the implemented features.
+- Fix broken links.
+- Verify database operations.
+- Verify authentication and authorization.
+- Do not mark a feature complete until it works.
+
+19. IMPORTANT DELIVERY REQUIREMENTS
+
+Deliver a complete working application, not just a landing page.
+
+The following must be functional:
+
+- Google login.
+- User registration.
+- Supabase database.
+- Prayer time calculations.
+- User dashboard.
+- Email reminders.
+- Push notifications.
+- Optional automated voice calls.
+- User settings.
+- Admin Dashboard.
+- Notification logs.
+- PWA installation.
+
+If an external integration requires credentials:
+
+1. Build its complete integration structure.
+2. Explain which credentials are required.
+3. Provide exact configuration instructions.
+4. Do not invent credentials.
+5. Do not display fake success messages.
+6. Test the integration after credentials are configured.
+
+Before deployment, provide:
+
+- Database schema summary.
+- Required environment variables.
+- Supabase setup instructions.
+- Google OAuth setup instructions.
+- Email provider setup instructions.
+- Push notification setup instructions.
+- Voice-call provider setup instructions.
+- Vercel deployment instructions.
+- Final testing checklist.
+
+FINAL OBJECTIVE:
+
+Build a complete, secure, reliable, professional Islamic Prayer Reminder Platform for Al Ahsan Foundation Bangladesh using Lovable and Supabase.
+
+The system must serve multiple users independently, calculate their local prayer times, and deliver preparation reminders one hour before every prayer through email, push notifications, and optional consent-based automated voice calls.
+
+Prioritize actual functionality, data security, reliability, and a polished user experience over visual appearance alone.
